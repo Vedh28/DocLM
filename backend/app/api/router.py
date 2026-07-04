@@ -1,0 +1,13 @@
+from fastapi import APIRouter
+
+from app.api.routes import admin, agent, auth, chat, documents, health, tools
+
+api_router = APIRouter()
+api_router.include_router(health.router, tags=["health"])
+api_router.include_router(auth.router, prefix="/auth", tags=["auth"])
+api_router.include_router(chat.router, prefix="/chat", tags=["chat"])
+api_router.include_router(documents.router, prefix="/documents", tags=["documents"])
+api_router.include_router(tools.router, prefix="/tools", tags=["tools"])
+api_router.include_router(agent.router, prefix="/agents", tags=["agents"])
+api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
+
